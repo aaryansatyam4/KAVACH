@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-deep-space: #020617;
+  --color-card-bg: #0f172a;
+  --color-card-border: #1e293b;
+  --color-brand-primary: #6366f1; /* Indigo 500 */
+  --color-brand-secondary: #06b6d4; /* Cyan 500 */
+  
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --animate-glow: glow 2s ease-in-out infinite alternate;
+  --animate-scan: scan 2s linear infinite;
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes glow {
+    from {
+      box-shadow: 0 0 10px -5px var(--color-brand-primary);
+    }
+    to {
+      box-shadow: 0 0 20px 5px var(--color-brand-secondary);
+    }
+  }
+
+  @keyframes scan {
+    0% {
+      top: 0%;
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      top: 100%;
+      opacity: 0;
+    }
+  }
+}
+
+/* Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-deep-space); 
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-card-border); 
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155; 
+}
+
+body {
+  background-color: var(--color-deep-space);
+  color: #f8fafc;
+  overflow: hidden; /* App-like feel */
+}
